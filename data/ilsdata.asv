@@ -1,0 +1,23 @@
+function [jdata] = ilsdata(options)
+%ILSDATA Summary of this function goes here
+%   Detailed explanation goes here
+% end_data
+load dataILS_all_adj  
+
+jdate = find(data.(options.country).month.timenum==datenum(options.end_date));  
+for j = 1:numel(options.model.maturities)
+    jdata.(options.country).maturities(:,j) = data.ea.maturities(data.ea.maturities == options.model.maturities(j));
+    jdata.(options.country).zcy(:,j) = data.(options.country).month.ils(:,data.ea.maturities == options.model.maturities(j))/100; 
+end
+jdate
+% jdata.(options.nm.ts{1}).dates = data.(options.nm.ts{1}).month.timenum(1:j,:);
+% if length(jdata.(options.nm.ts{1}).dates) > 520
+%     jdata.(options.nm.ts{1}).zcy  = jdata.(options.nm.ts{1}).zcy(end-520:end,:);
+%     jdata.(options.nm.ts{1}).dates =jdata.(options.nm.ts{1}).dates(end-520:end,1);
+% end
+% jdata.(options.nm.ts{1}).zcy  =  jdata.(options.nm.ts{1}).zcy*100;         
+% 
+% 
+% end
+% 
+% (data.ea.maturities == [1 2 5])

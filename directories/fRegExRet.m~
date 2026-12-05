@@ -1,0 +1,28 @@
+function out = fRegExRet(y,x,z)
+whichstats = {'tstat','rsquare'};
+[time, nYields, holdingPeriod] = size(y); 
+
+for i = 1: holdingPeriod 
+out.(i)  = regstats(y(:,2),[z(:,i) x],'linear',whichstats);
+out.m12(i)  = regstats(y(:,3),[z(:,i) x], 'linear',whichstats);
+out.m24(i)  = regstats(y(:,4),[z(:,i) x],'linear',whichstats);
+out.m36(i)  = regstats(y(:,5),[z(:,i) x],'linear',whichstats);
+out.m60(i)  = regstats(y(:,6),[z(:,i) x],'linear',whichstats);
+out.m84(i)  = regstats(y(:,7),[z(:,i) x],'linear',whichstats);
+out.m120(i) = regstats(y(:,8),[z(:,i) x],'linear',whichstats);
+out.rSquare.m06(i) = out.m06(i).rsquare;
+out.rSquare.m12(i) = out.m12(i).rsquare;
+out.rSquare.m24(i) = out.m24(i).rsquare;
+out.rSquare.m36(i) = out.m36(i).rsquare;
+out.rSquare.m60(i) = out.m60(i).rsquare;
+out.rSquare.m84(i) = out.m84(i).rsquare;
+out.rSquare.m120(i) = out.m120(i).rsquare;
+out.pval.m06(i,:) = out.m06(i).tstat.pval;
+out.pval.m12(i,:) = out.m12(i).tstat.pval;
+out.pval.m24(i,:) = out.m24(i).tstat.pval;
+out.pval.m36(i,:) = out.m36(i).tstat.pval;
+out.pval.m60(i,:) = out.m60(i).tstat.pval;
+out.pval.m84(i,:) = out.m84(i).tstat.pval;
+out.pval.m120(i,:) = out.m120(i).tstat.pval;
+end
+end
