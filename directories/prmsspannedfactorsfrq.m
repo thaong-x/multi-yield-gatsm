@@ -89,12 +89,16 @@ sig_q.trsf = eye(mdsp.nsrf);
 % obtained.
  
 % phi_q -------------------------------------------------------------------
-phi_q.init      = zeros(mdsp.nsrf);                                                    % initial value in likelihood maximisation
-phi_q.init = eye(mdsp.nsrf)*(-4); 
-phi_q.init(1,1) = -5; 
-
-for j=2:mdsp.nsrf
-    phi_q.init(j,j)  = phi_q.init(j-1,j-1)+.5;  
+% Stored as log(x); prms2mtrx maps x to ordered eigenvalues 0.999^j/(1+x)
+% (cumulative product within each curve block). Same starting pattern
+% (-5, -4.5, -4, ...) in every block. With nts = 1 identical to before.
+phi_q.init = zeros(mdsp.nsrf);
+blockStart = [1, mdsp.nsrf_bestRating + 1 + (0:mdsp.nts-2)*mdsp.nsrf_otherRatings];
+blockEnd   = [blockStart(2:end)-1, mdsp.nsrf];
+for s = 1:numel(blockStart)
+    for jj = 0:(blockEnd(s)-blockStart(s))
+        phi_q.init(blockStart(s)+jj, blockStart(s)+jj) = -5 + .5*jj;
+    end
 end
 
 for i=1:mdsp.nsrf
@@ -110,8 +114,9 @@ phi_q.trsf      = eye(mdsp.nsrf);
 
 % c_q ---------------------------------------------------------------------
 c_q.init = zeros(mdsp.nsrf,1);     % initial value in likelihood maximisation
-c_q.init(1) = 1;     % initial value in likelihood maximisation
-c_q.init(4) = 1;     % TO DEBUG: initial value in likelihood maximisation
+% c_q is not estimated: the k_inf's (one per curve) are concentrated out in
+% "concentratekinf.m". The former "c_q.init(4) = 1 % TO DEBUG" grew c_q to
+% 4 elements when nsrf = 3 and has been removed.
 c_q.lwBd = -1*ones(mdsp.nsrf,1); % lower bounds
 c_q.upBd = 1*ones(mdsp.nsrf,1);  % upper bounds
 c_q.full = ones(mdsp.nsrf,1);      % indicate with 1's the cells of the matrix that are not "empty" (or irrelevant)
